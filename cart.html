@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | BharatStore</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .cart-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            padding: 140px 0 80px;
+        }
+
+        .cart-items {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .cart-table th {
+            text-align: left;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .cart-item {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-item td {
+            padding: 25px 0;
+            vertical-align: middle;
+        }
+
+        .item-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .item-info img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .item-details h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .item-details p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .remove-btn {
+            color: #FF4B4B;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border);
+            width: fit-content;
+            border-radius: 5px;
+        }
+
+        .quantity-control button {
+            background: none;
+            width: 30px;
+            height: 30px;
+        }
+
+        .quantity-control input {
+            width: 40px;
+            text-align: center;
+            border: none;
+            font-weight: 600;
+        }
+
+        .cart-summary {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow-sm);
+            height: fit-content;
+            position: sticky;
+            top: 120px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .summary-total {
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .coupon-box {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .coupon-box input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+        }
+
+        @media (max-width: 991px) {
+            .cart-container { grid-template-columns: 1fr; }
+            .cart-table th:nth-child(3), .cart-table td:nth-child(3) { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="logo">Bharat<span>Store</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <a href="cart.html"><i class="fa-solid fa-cart-shopping"><span class="cart-count">0</span></i></a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="cart-container">
+            <div class="cart-items">
+                <h2 style="margin-bottom: 30px;">Shopping Cart</h2>
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-table-body">
+                        <!-- Items loaded via JS -->
+                    </tbody>
+                </table>
+                <div id="empty-cart" style="display: none; text-align: center; padding: 40px;">
+                    <h3>Your cart is empty</h3>
+                    <a href="shop.html" class="btn btn-primary" style="margin-top: 20px;">Start Shopping</a>
+                </div>
+            </div>
+
+            <div class="cart-summary">
+                <h3 style="margin-bottom: 25px;">Order Summary</h3>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">₹0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span style="color: var(--accent);">Free</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax (GST)</span>
+                    <span id="tax">₹0</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Total</span>
+                    <span id="total-price" style="color: var(--primary);">₹0</span>
+                </div>
+
+                <div class="coupon-box">
+                    <input type="text" placeholder="Coupon Code">
+                    <button class="btn btn-outline" style="padding: 10px 15px;">Apply</button>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%; margin-top: 30px; height: 50px;" onclick="window.location.href='checkout.html'">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Cart Page Logic
+        const cartTableBody = document.getElementById('cart-table-body');
+        const emptyCartMsg = document.getElementById('empty-cart');
+        const subtotalEl = document.getElementById('subtotal');
+        const taxEl = document.getElementById('tax');
+        const totalEl = document.getElementById('total-price');
+
+        function renderCart() {
+            cartTableBody.innerHTML = '';
+            
+            if (cart.length === 0) {
+                emptyCartMsg.style.display = 'block';
+                document.querySelector('.cart-table').style.display = 'none';
+                updateSummary(0);
+                return;
+            }
+
+            emptyCartMsg.style.display = 'none';
+            document.querySelector('.cart-table').style.display = 'table';
+
+            let subtotal = 0;
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+
+                cartTableBody.innerHTML += `
+                    <tr class="cart-item">
+                        <td>
+                            <div class="item-info">
+                                <img src="${item.image}" alt="${item.name}">
+                                <div class="item-details">
+                                    <h4>${item.name}</h4>
+                                    <p>Price: ₹${item.price}</p>
+                                    <span class="remove-btn" onclick="removeItem(${index})"><i class="fa-solid fa-trash"></i> Remove</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="quantity-control">
+                                <button onclick="updateQty(${index}, -1)">-</button>
+                                <input type="number" value="${item.quantity}" readonly>
+                                <button onclick="updateQty(${index}, 1)">+</button>
+                            </div>
+                        </td>
+                        <td>₹${itemTotal}</td>
+                    </tr>
+                `;
+            });
+
+            updateSummary(subtotal);
+        }
+
+        function updateSummary(subtotal) {
+            const tax = Math.round(subtotal * 0.18); // 18% GST
+            const total = subtotal + tax;
+
+            subtotalEl.textContent = `₹${subtotal}`;
+            taxEl.textContent = `₹${tax}`;
+            totalEl.textContent = `₹${total}`;
+        }
+
+        function updateQty(index, amt) {
+            cart[index].quantity += amt;
+            if (cart[index].quantity < 1) cart[index].quantity = 1;
+            saveCart();
+            renderCart();
+            updateCartCount();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            saveCart();
+            renderCart();
+            updateCartCount();
+        }
+
+        // Initial Load
+        renderCart();
+    </script>
+</body>
+</html>

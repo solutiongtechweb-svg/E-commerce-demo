@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | BharatStore</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .shop-header {
+            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        .shop-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+            padding: 60px 0;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            height: fit-content;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .filter-group {
+            margin-bottom: 30px;
+        }
+
+        .filter-group h4 {
+            margin-bottom: 20px;
+            font-size: 18px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        .filter-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-list li:hover, .filter-list li.active {
+            color: var(--primary);
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 45px 12px 20px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            font-family: inherit;
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+
+        .shop-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .sort-select {
+            padding: 10px 20px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* Reusing product card styles from index.html */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        @media (max-width: 991px) {
+            .shop-container { grid-template-columns: 1fr; }
+            .sidebar { display: none; } /* Could implement as a drawer */
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 576px) {
+            .product-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="logo">Bharat<span>Store</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html" class="active">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <a href="cart.html"><i class="fa-solid fa-cart-shopping"><span class="cart-count">0</span></i></a>
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="shop-header">
+        <div class="container">
+            <h1 style="color: white; font-size: 48px;">All Products</h1>
+            <p>Home / Shop</p>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="shop-container">
+            <aside class="sidebar">
+                <div class="search-box">
+                    <input type="text" id="product-search" placeholder="Search products...">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Categories</h4>
+                    <ul class="filter-list" id="category-filters">
+                        <li class="active" data-category="all">All Categories</li>
+                        <li data-category="Fashion">Fashion</li>
+                        <li data-category="Electronics">Electronics</li>
+                        <li data-category="Home Decor">Home Decor</li>
+                        <li data-category="Beauty">Beauty</li>
+                    </ul>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Price Range</h4>
+                    <ul class="filter-list" id="price-filters">
+                        <li data-max="all">All Prices</li>
+                        <li data-max="1000">Under ₹1,000</li>
+                        <li data-max="3000">₹1,000 - ₹3,000</li>
+                        <li data-max="5000">₹3,000 - ₹5,000</li>
+                        <li data-max="10000">Above ₹5,000</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <main>
+                <div class="shop-toolbar">
+                    <p>Showing <span id="product-count">0</span> products</p>
+                    <select class="sort-select" id="sort-by">
+                        <option value="default">Default Sorting</option>
+                        <option value="low-high">Price: Low to High</option>
+                        <option value="high-low">Price: High to Low</option>
+                        <option value="rating">Average Rating</option>
+                    </select>
+                </div>
+
+                <div class="product-grid" id="shop-products">
+                    <!-- Products will be loaded via JS -->
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Reusing footer content -->
+                <div class="footer-about">
+                    <a href="#" class="logo" style="color: var(--white);">Bharat<span>Store</span></a>
+                    <p>India's fastest growing eCommerce platform.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-envelope"></i> support@bharatstore.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 BharatStore. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top" style="position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; background: var(--primary); color: var(--white); border-radius: 50%; display: none; z-index: 1000;">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Shop Page Logic
+        let filteredProducts = [...products];
+        const productGrid = document.getElementById('shop-products');
+        const productCount = document.getElementById('product-count');
+        const searchInput = document.getElementById('product-search');
+        const categoryFilters = document.querySelectorAll('#category-filters li');
+        const priceFilters = document.querySelectorAll('#price-filters li');
+        const sortSelect = document.getElementById('sort-by');
+
+        function renderProducts(items) {
+            productGrid.innerHTML = '';
+            productCount.textContent = items.length;
+
+            if (items.length === 0) {
+                productGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 50px;"><h3>No products found matching your criteria.</h3></div>';
+                return;
+            }
+
+            items.forEach(product => {
+                const isInWishlist = wishlist.includes(product.id);
+                productGrid.innerHTML += `
+                    <div class="product-card">
+                        <div class="product-img">
+                            ${product.discount ? `<span class="product-badge">${product.discount}% OFF</span>` : ''}
+                            <img src="${product.image}" alt="${product.name}">
+                            <div class="product-actions">
+                                <i class="${isInWishlist ? 'fa-solid' : 'fa-regular'} fa-heart" 
+                                   style="${isInWishlist ? 'color: var(--primary);' : ''}" 
+                                   onclick="toggleWishlist(${product.id})"></i>
+                                <i class="fa-solid fa-eye" onclick="window.location.href='product-details.html?id=${product.id}'"></i>
+                                <i class="fa-solid fa-cart-shopping" onclick="addToCart(${product.id})"></i>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <p class="product-cat">${product.category}</p>
+                            <h3 class="product-title"><a href="product-details.html?id=${product.id}">${product.name}</a></h3>
+                            <div class="product-price">
+                                ₹${product.price}
+                                ${product.oldPrice ? `<span class="old-price">₹${product.oldPrice}</span>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Filtering & Sorting Logic
+        function applyFilters() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const activeCategory = document.querySelector('#category-filters li.active').dataset.category;
+            const activePrice = document.querySelector('#price-filters li.active')?.dataset.max || 'all';
+
+            filteredProducts = products.filter(p => {
+                const matchesSearch = p.name.toLowerCase().includes(searchTerm);
+                const matchesCategory = activeCategory === 'all' || p.category === activeCategory;
+                
+                let matchesPrice = true;
+                if (activePrice === '1000') matchesPrice = p.price < 1000;
+                else if (activePrice === '3000') matchesPrice = p.price >= 1000 && p.price <= 3000;
+                else if (activePrice === '5000') matchesPrice = p.price >= 3000 && p.price <= 5000;
+                else if (activePrice === '10000') matchesPrice = p.price > 5000;
+
+                return matchesSearch && matchesCategory && matchesPrice;
+            });
+
+            // Sorting
+            const sortBy = sortSelect.value;
+            if (sortBy === 'low-high') {
+                filteredProducts.sort((a, b) => a.price - b.price);
+            } else if (sortBy === 'high-low') {
+                filteredProducts.sort((a, b) => b.price - a.price);
+            } else if (sortBy === 'rating') {
+                filteredProducts.sort((a, b) => b.rating - a.rating);
+            }
+
+            renderProducts(filteredProducts);
+        }
+
+        searchInput.addEventListener('input', applyFilters);
+        sortSelect.addEventListener('change', applyFilters);
+
+        categoryFilters.forEach(li => {
+            li.addEventListener('click', () => {
+                categoryFilters.forEach(el => el.classList.remove('active'));
+                li.classList.add('active');
+                applyFilters();
+            });
+        });
+
+        priceFilters.forEach(li => {
+            li.addEventListener('click', () => {
+                priceFilters.forEach(el => el.classList.remove('active'));
+                li.classList.add('active');
+                applyFilters();
+            });
+        });
+
+        // Initial Load
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const searchParam = urlParams.get('search');
+            if (searchParam) {
+                searchInput.value = searchParam;
+                applyFilters();
+            } else {
+                renderProducts(products);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shop the latest trends at BharatStore - India's premium eCommerce destination for fashion, electronics, and home essentials.">
+    <title>BharatStore | Modern Indian eCommerce</title>
+    
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="assets/favicon.png" type="image/x-icon">
+    
+    <!-- CSS Links -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        /* Home Page Specific Styles */
+        .hero {
+            height: 95vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(circle at 10% 20%, rgba(255, 78, 0, 0.05) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(0, 191, 165, 0.05) 0%, transparent 40%);
+            margin-top: 80px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 5%;
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            filter: blur(150px);
+            opacity: 0.1;
+            z-index: 0;
+            animation: float 10s infinite alternate;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            flex: 1;
+            padding-right: 50px;
+            z-index: 1;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-image img {
+            max-width: 110%;
+            transform: scale(1.1);
+            filter: drop-shadow(0 30px 60px rgba(0,0,0,0.15));
+            animation: upDown 4s ease-in-out infinite;
+        }
+
+        @keyframes upDown {
+            0%, 100% { transform: translateY(0) scale(1.1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+
+        .hero h4 {
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            line-height: 1.1;
+            margin-bottom: 30px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        /* Categories */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .category-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .category-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-lg);
+            background: var(--white);
+            border-color: var(--primary);
+        }
+
+        .category-card i {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* Product Cards */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            background: var(--white);
+            border-color: var(--primary);
+        }
+
+        .product-img {
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary);
+            color: var(--white);
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 20px;
+        }
+
+        .product-actions {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-actions {
+            bottom: 0;
+        }
+
+        .product-actions i {
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .product-actions i:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-cat {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .product-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: var(--text-light);
+            font-size: 15px;
+            font-weight: 400;
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--border);
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 991px) {
+            .hero h1 { font-size: 48px; }
+            .category-grid, .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-image { display: none; }
+            .hero-content { padding-right: 0; text-align: center; }
+            .hero p { margin: 0 auto 40px; }
+        }
+
+        @media (max-width: 576px) {
+            .category-grid, .product-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="logo">Bharat<span>Store</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <i class="fa-solid fa-magnifying-glass" id="search-btn"></i>
+                    <a href="cart.html"><i class="fa-solid fa-cart-shopping"><span class="cart-count">0</span></i></a>
+                    <i class="fa-solid fa-heart" title="Wishlist"><span class="wishlist-count" style="position: absolute; top: -8px; right: -8px; background: var(--secondary); color: var(--white); font-size: 10px; padding: 2px 5px; border-radius: 50%; font-weight: 700; display: none;">0</span></i>
+                    <i class="fa-solid fa-bars" id="menu-btn" style="display: none;"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container" style="display: flex; align-items: center;">
+            <div class="hero-content animate__animated animate__fadeInLeft">
+                <h4>Summer Collection 2026</h4>
+                <h1>Style Meets <br><span style="color: var(--primary);">Tradition</span></h1>
+                <p>Discover the latest Indian fashion and lifestyle trends. Get up to 50% OFF on featured collections this week.</p>
+                <div style="display: flex; gap: 20px;">
+                    <a href="shop.html" class="btn btn-primary">Shop Now <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#featured" class="btn btn-outline">Explore More</a>
+                </div>
+            </div>
+            <div class="hero-image animate__animated animate__fadeInRight">
+                <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hero Model">
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 50px;">
+                <h2 style="font-size: 36px;">Popular Categories</h2>
+                <div style="width: 80px; height: 4px; background: var(--primary); margin: 15px auto;"></div>
+            </div>
+            <div class="category-grid">
+                <div class="category-card">
+                    <i class="fa-solid fa-shirt"></i>
+                    <h3>Fashion</h3>
+                    <p>Ethnic & Western Wear</p>
+                </div>
+                <div class="category-card">
+                    <i class="fa-solid fa-laptop"></i>
+                    <h3>Electronics</h3>
+                    <p>Latest Gadgets</p>
+                </div>
+                <div class="category-card">
+                    <i class="fa-solid fa-couch"></i>
+                    <h3>Home Decor</h3>
+                    <p>Modern Living</p>
+                </div>
+                <div class="category-card">
+                    <i class="fa-solid fa-spa"></i>
+                    <h3>Beauty</h3>
+                    <p>Skin & Hair Care</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="section" id="featured" style="background: var(--white);">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 50px;">
+                <div>
+                    <h2 style="font-size: 36px;">Featured Products</h2>
+                    <p style="color: var(--text-light);">Handpicked favorites for you</p>
+                </div>
+                <a href="shop.html" style="color: var(--primary); font-weight: 600;">View All <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="product-grid" id="featured-products">
+                <!-- Products will be loaded via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section" style="background: #F8F9FA;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 50px;">
+                <h2 style="font-size: 36px;">What Our Customers Say</h2>
+                <p style="color: var(--text-light);">Real reviews from real people</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;">
+                <div style="background: var(--white); padding: 40px; border-radius: 20px; box-shadow: var(--shadow); position: relative;">
+                    <i class="fa-solid fa-quote-left" style="position: absolute; top: 20px; left: 20px; font-size: 30px; opacity: 0.1;"></i>
+                    <p style="font-style: italic; margin-bottom: 25px; color: var(--text-light);">"The quality of the silk saree I ordered is beyond my expectations. Fast delivery and beautiful packaging!"</p>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="User" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                        <div>
+                            <h4 style="font-size: 16px;">Priya Sharma</h4>
+                            <div style="color: #FFD700; font-size: 12px;">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="background: var(--white); padding: 40px; border-radius: 20px; box-shadow: var(--shadow); position: relative;">
+                    <i class="fa-solid fa-quote-left" style="position: absolute; top: 20px; left: 20px; font-size: 30px; opacity: 0.1;"></i>
+                    <p style="font-style: italic; margin-bottom: 25px; color: var(--text-light);">"I bought a smartwatch and it works perfectly. The customer support helped me set it up in minutes. Highly recommended!"</p>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="User" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                        <div>
+                            <h4 style="font-size: 16px;">Rahul Varma</h4>
+                            <div style="color: #FFD700; font-size: 12px;">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="background: var(--white); padding: 40px; border-radius: 20px; box-shadow: var(--shadow); position: relative;">
+                    <i class="fa-solid fa-quote-left" style="position: absolute; top: 20px; left: 20px; font-size: 30px; opacity: 0.1;"></i>
+                    <p style="font-style: italic; margin-bottom: 25px; color: var(--text-light);">"Love the home decor items. They added a modern touch to my living room. Will definitely buy more!"</p>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="User" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                        <div>
+                            <h4 style="font-size: 16px;">Sanjana Gupta</h4>
+                            <div style="color: #FFD700; font-size: 12px;">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Banner Section -->
+    <section class="section" style="padding: 0;">
+        <div class="container">
+            <div style="background: var(--secondary); border-radius: 20px; padding: 60px; color: var(--white); display: flex; align-items: center; justify-content: space-between; overflow: hidden; position: relative;">
+                <div style="z-index: 1;">
+                    <h4 style="color: var(--primary); margin-bottom: 20px;">Limited Time Offer</h4>
+                    <h2 style="color: var(--white); font-size: 48px; margin-bottom: 20px;">Big Festive Sale <br>Up to 70% OFF</h2>
+                    <p style="margin-bottom: 30px; opacity: 0.8;">Use code: FESTIVE70 at checkout.</p>
+                    <a href="shop.html" class="btn btn-primary">Grab Deal Now</a>
+                </div>
+                <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sale" style="width: 40%; border-radius: 10px;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <!-- Instagram Section -->
+    <section class="section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 50px;">
+                <h2 style="font-size: 36px;">Follow Us @BharatStore</h2>
+                <p style="color: var(--text-light);">Tag us in your photos to get featured!</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 15px;">
+                <div style="position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: 1/1;">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Insta" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div style="position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: 1/1;">
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Insta" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div style="position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: 1/1;">
+                    <img src="https://images.unsplash.com/photo-1445205170230-053b83e26dd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Insta" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div style="position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: 1/1;">
+                    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Insta" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div style="position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: 1/1;">
+                    <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Insta" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div style="position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: 1/1;">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Insta" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="logo" style="color: var(--white);">Bharat<span>Store</span></a>
+                    <p>India's fastest growing eCommerce platform providing quality products at affordable prices.</p>
+                    <div style="display: flex; gap: 15px;">
+                        <i class="fa-brands fa-facebook-f" style="cursor: pointer;"></i>
+                        <i class="fa-brands fa-instagram" style="cursor: pointer;"></i>
+                        <i class="fa-brands fa-twitter" style="cursor: pointer;"></i>
+                        <i class="fa-brands fa-youtube" style="cursor: pointer;"></i>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="#">My Account</a></li>
+                        <li><a href="cart.html">Shopping Cart</a></li>
+                        <li><a href="#">Wishlist</a></li>
+                        <li><a href="#">Order Tracking</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-location-dot"></i> 123, Tech Plaza, Mumbai</li>
+                        <li><i class="fa-solid fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fa-solid fa-envelope"></i> support@bharatstore.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 BharatStore. All Rights Reserved. Designed by G-Tech Solution.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="back-to-top" style="position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; background: var(--primary); color: var(--white); border-radius: 50%; display: none; z-index: 1000; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- JS Links -->
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Load featured products on home page
+        document.addEventListener('DOMContentLoaded', () => {
+            const featuredContainer = document.getElementById('featured-products');
+            const featured = products.filter(p => p.featured).slice(0, 4);
+            
+                featured.forEach(product => {
+                    const isInWishlist = wishlist.includes(product.id);
+                    featuredContainer.innerHTML += `
+                        <div class="product-card animate__animated animate__fadeInUp">
+                            <div class="product-img">
+                                ${product.discount ? `<span class="product-badge">${product.discount}% OFF</span>` : ''}
+                                <img src="${product.image}" alt="${product.name}">
+                                <div class="product-actions">
+                                    <i class="${isInWishlist ? 'fa-solid' : 'fa-regular'} fa-heart" 
+                                       style="${isInWishlist ? 'color: var(--primary);' : ''}" 
+                                       title="Add to Wishlist" 
+                                       onclick="toggleWishlist(${product.id})"></i>
+                                    <i class="fa-solid fa-eye" title="Quick View" onclick="window.location.href='product-details.html?id=${product.id}'"></i>
+                                    <i class="fa-solid fa-cart-shopping" title="Add to Cart" onclick="addToCart(${product.id})"></i>
+                                </div>
+                            </div>
+                        <div class="product-info">
+                            <p class="product-cat">${product.category}</p>
+                            <h3 class="product-title"><a href="product-details.html?id=${product.id}">${product.name}</a></h3>
+                            <div class="product-price">
+                                ₹${product.price}
+                                ${product.oldPrice ? `<span class="old-price">₹${product.oldPrice}</span>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        });
+    </script>
+</body>
+</html>

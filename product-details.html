@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | BharatStore</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .details-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            padding: 140px 0 80px;
+        }
+
+        .product-gallery {
+            position: sticky;
+            top: 120px;
+        }
+
+        .main-img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .product-info-panel h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .rating {
+            color: #FFD700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rating span {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .price-tag {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .description {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .purchase-options {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 30px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .quantity-selector button {
+            width: 40px;
+            height: 45px;
+            background: #F5F5F5;
+            border: none;
+            font-size: 18px;
+        }
+
+        .quantity-selector input {
+            width: 50px;
+            height: 45px;
+            border: none;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .meta-info {
+            margin-bottom: 40px;
+        }
+
+        .meta-info p {
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .meta-info span {
+            font-weight: 400;
+            color: var(--text-light);
+            margin-left: 10px;
+        }
+
+        .tabs-container {
+            margin-top: 60px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 40px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            padding: 15px 0;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        @media (max-width: 991px) {
+            .details-container { grid-template-columns: 1fr; }
+            .product-gallery { position: static; }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="logo">Bharat<span>Store</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <a href="cart.html"><i class="fa-solid fa-cart-shopping"><span class="cart-count">0</span></i></a>
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="details-container" id="product-details">
+            <!-- Content loaded via JS -->
+        </div>
+
+        <!-- Related Products -->
+        <section class="section">
+            <h2 style="margin-bottom: 40px;">Related Products</h2>
+            <div class="product-grid" id="related-products">
+                <!-- Loaded via JS -->
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="logo" style="color: var(--white);">Bharat<span>Store</span></a>
+                    <p>India's fastest growing eCommerce platform.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 BharatStore. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Product Details Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id'));
+            const product = products.find(p => p.id === productId);
+
+            if (!product) {
+                document.getElementById('product-details').innerHTML = '<h2>Product not found.</h2>';
+                return;
+            }
+
+            // Render Product Details
+            const detailsContainer = document.getElementById('product-details');
+            detailsContainer.innerHTML = `
+                <div class="product-gallery">
+                    <img src="${product.image}" alt="${product.name}" class="main-img">
+                </div>
+                <div class="product-info-panel">
+                    <p style="color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">${product.category}</p>
+                    <h1>${product.name}</h1>
+                    <div class="rating">
+                        <div>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <span>(${product.reviews} Customer Reviews)</span>
+                    </div>
+                    <div class="price-tag">
+                        ₹${product.price}
+                        ${product.oldPrice ? `<span class="old-price" style="font-size: 20px;">₹${product.oldPrice}</span>` : ''}
+                    </div>
+                    <p class="description">${product.description}</p>
+                    
+                    <div class="purchase-options">
+                        <div class="quantity-selector">
+                            <button onclick="changeQty(-1)">-</button>
+                            <input type="number" value="1" id="product-qty">
+                            <button onclick="changeQty(1)">+</button>
+                        </div>
+                        <button class="btn btn-primary" onclick="addToCartWithQty(${product.id})" style="flex: 1; height: 45px;">Add to Cart</button>
+                        <button class="wishlist-btn" onclick="toggleWishlist(${product.id})" style="width: 45px; height: 45px; border-radius: 8px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; background: white;">
+                            <i class="${wishlist.includes(product.id) ? 'fa-solid' : 'fa-regular'} fa-heart" style="${wishlist.includes(product.id) ? 'color: var(--primary);' : ''}"></i>
+                        </button>
+                    </div>
+
+                    <div class="meta-info">
+                        <p>SKU: <span>BS-PRD-${product.id}</span></p>
+                        <p>Category: <span>${product.category}</span></p>
+                        <p>Tags: <span>Premium, Indian, Traditional</span></p>
+                    </div>
+
+                    <div style="display: flex; gap: 20px; align-items: center;">
+                        <span style="font-weight: 600;">Share:</span>
+                        <i class="fa-brands fa-facebook-f"></i>
+                        <i class="fa-brands fa-twitter"></i>
+                        <i class="fa-brands fa-pinterest-p"></i>
+                    </div>
+                </div>
+            `;
+
+            // Load Related Products
+            const relatedContainer = document.getElementById('related-products');
+            const related = products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+            
+            related.forEach(p => {
+                relatedContainer.innerHTML += `
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="${p.image}" alt="${p.name}">
+                            <div class="product-actions">
+                                <i class="fa-solid fa-eye" onclick="window.location.href='product-details.html?id=${p.id}'"></i>
+                                <i class="fa-solid fa-cart-shopping" onclick="addToCart(${p.id})"></i>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title"><a href="product-details.html?id=${p.id}">${p.name}</a></h3>
+                            <div class="product-price">₹${p.price}</div>
+                        </div>
+                    </div>
+                `;
+            });
+        });
+
+        function changeQty(amt) {
+            const qtyInput = document.getElementById('product-qty');
+            let val = parseInt(qtyInput.value) + amt;
+            if (val < 1) val = 1;
+            qtyInput.value = val;
+        }
+
+        function addToCartWithQty(productId) {
+            const qty = parseInt(document.getElementById('product-qty').value);
+            for(let i=0; i<qty; i++) {
+                addToCart(productId);
+            }
+        }
+    </script>
+</body>
+</html>
